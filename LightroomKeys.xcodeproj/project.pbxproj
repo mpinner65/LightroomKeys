@@ -21,7 +21,7 @@
 		241D6BC03053C89700622E08 /* Shortcut 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shortcut 2.swift"; sourceTree = "<group>"; };
 		247229D3305BA79E0037B837 /* LightroomKeys.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = LightroomKeys.xcodeproj; sourceTree = SOURCE_ROOT; };
 		24A127FB305A6A4A00A25481 /* Shortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shortcut.swift; sourceTree = "<group>"; };
-		24E9BC21305B8F0C000B13B4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		24E9BC21305B8F0C000B13B4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A20000000000000000000001 /* LightroomKeysApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LightroomKeysApp.swift; sourceTree = "<group>"; };
 		A20000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A20000000000000000000004 /* ShortcutCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutCard.swift; sourceTree = "<group>"; };
@@ -64,9 +64,6 @@
 		A40000000000000000000002 /* LightroomKeys */ = {
 			isa = PBXGroup;
 			children = (
-				24AED44F30733D6100B4A68A /* Views */,
-				24AED44E30733D5200B4A68A /* Store */,
-				24E9BC21305B8F0C000B13B4 /* Info.plist */,
 				24A127FB305A6A4A00A25481 /* Shortcut.swift */,
 				A20000000000000000000001 /* LightroomKeysApp.swift */,
 				241D6BC03053C89700622E08 /* Shortcut 2.swift */,
@@ -77,6 +74,9 @@
 				A20000000000000000000006 /* Assets.xcassets */,
 				A20000000000000000000008 /* LaunchScreen.storyboard */,
 				247229D3305BA79E0037B837 /* LightroomKeys.xcodeproj */,
+				24AED44E30733D5200B4A68A /* Store */,
+				24AED44F30733D6100B4A68A /* Views */,
+				24E9BC21305B8F0C000B13B4 /* Info.plist */,
 			);
 			path = LightroomKeys;
 			sourceTree = "<group>";
@@ -275,7 +275,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 13;
+				CURRENT_PROJECT_VERSION = 14;
 				DEVELOPMENT_TEAM = 5TPR6W4MKP;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -310,7 +310,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 13;
+				CURRENT_PROJECT_VERSION = 14;
 				DEVELOPMENT_TEAM = 5TPR6W4MKP;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LightroomKeys/Info.plist;
