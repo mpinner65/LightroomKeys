@@ -32,11 +32,6 @@
 		A20000000000000000000009 /* PhotoshopShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoshopShortcuts.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		24AED44E30733D5200B4A68A /* Store */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Store; sourceTree = "<group>"; };
-		24AED44F30733D6100B4A68A /* Views */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Views; sourceTree = "<group>"; };
-/* End PBXFileSystemSynchronizedRootGroup section */
-
 /* Begin PBXFrameworksBuildPhase section */
 		A30000000000000000000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
@@ -74,8 +69,6 @@
 				A20000000000000000000006 /* Assets.xcassets */,
 				A20000000000000000000008 /* LaunchScreen.storyboard */,
 				247229D3305BA79E0037B837 /* LightroomKeys.xcodeproj */,
-				24AED44E30733D5200B4A68A /* Store */,
-				24AED44F30733D6100B4A68A /* Views */,
 				24E9BC21305B8F0C000B13B4 /* Info.plist */,
 			);
 			path = LightroomKeys;
@@ -103,10 +96,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				24AED44E30733D5200B4A68A /* Store */,
-				24AED44F30733D6100B4A68A /* Views */,
 			);
 			name = LightroomKeys;
 			productName = LightroomKeys;

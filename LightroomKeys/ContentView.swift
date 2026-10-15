@@ -3,17 +3,11 @@ import SwiftUI
 struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.scenePhase) private var scenePhase
-    @StateObject private var storeManager = StoreManager()
     @State private var application: ShortcutApplication = .lightroom
     @State private var query = ""
     @State private var selectedCategory: ShortcutCategory = .all
     @State private var platform: ShortcutPlatform = .macOS
     @State private var isPractising = false
-
-    private var isPhotoshopLocked: Bool {
-        application == .photoshop && !storeManager.photoshopUnlocked
-    }
 
     private var filteredShortcuts: [LightroomShortcut] {
         application.shortcuts.filter { shortcut in
@@ -41,13 +35,9 @@ struct ContentView: View {
                         .padding(.horizontal, 20)
                         .padding(.top, 12)
                         HeroView(application: application)
-                        if isPhotoshopLocked {
-                            PhotoshopProView(storeManager: storeManager)
-                        } else {
-                            CategoryStrip(selection: $selectedCategory, categories: application.categories)
-                            resultHeader
-                            shortcutList
-                        }
+                        CategoryStrip(selection: $selectedCategory, categories: application.categories)
+                        resultHeader
+                        shortcutList
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Independent shortcut reference for Adobe Lightroom Classic and Adobe Photoshop.")
                             Text("Not affiliated with, sponsored by or endorsed by Adobe.")
@@ -68,27 +58,10 @@ struct ContentView: View {
             .searchable(text: $query, prompt: "Search actions or keys")
             .toolbar { toolbarContent }
             .sheet(isPresented: $isPractising) {
-                if isPhotoshopLocked {
-                    ScrollView {
-                        PhotoshopProView(storeManager: storeManager)
-                            .padding(.vertical, 24)
-                    }
-                    .background(Color.appBackground)
-                } else {
-                    PracticeView(shortcuts: application.shortcuts, platform: platform, applicationName: application.rawValue)
-                }
+                PracticeView(shortcuts: application.shortcuts, platform: platform, applicationName: application.rawValue)
             }
         }
         .tint(.cyan)
-        .task { await storeManager.start() }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active {
-                Task { await storeManager.checkPurchases() }
-            }
-        }
-        .onChange(of: storeManager.photoshopUnlocked) { _, unlocked in
-            if !unlocked && application == .photoshop { isPractising = false }
-        }
         .onChange(of: application) { _, _ in
             isPractising = false
             selectedCategory = .all
@@ -109,7 +82,6 @@ struct ContentView: View {
             }
             Spacer()
             Button {
-                guard !isPhotoshopLocked else { return }
                 isPractising = true
             } label: {
                 Label("Practice", systemImage: "play.fill")
@@ -154,14 +126,6 @@ struct ContentView: View {
                     ForEach(ShortcutPlatform.allCases) { platform in
                         Text(platform.rawValue).tag(platform)
                     }
-                }
-                Divider()
-                Button("Restore Purchases") {
-                    Task { await storeManager.restorePurchases() }
-                }
-                .disabled(storeManager.isBusy)
-                if let message = storeManager.statusMessage {
-                    Text(message)
                 }
                 Divider()
                 if application == .photoshop {
