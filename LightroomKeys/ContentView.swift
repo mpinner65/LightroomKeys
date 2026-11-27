@@ -24,34 +24,37 @@ struct ContentView: View {
         NavigationStack {
             ZStack {
                 Color.appBackground.ignoresSafeArea()
-                ScrollView {
-                    LazyVStack(spacing: 18, pinnedViews: []) {
-                        Picker("Application", selection: $application) {
-                            ForEach(ShortcutApplication.allCases) { app in
-                                Text(app.rawValue).tag(app)
+                BalancedHorizontalSafeArea {
+                    ScrollView {
+                        LazyVStack(spacing: 18, pinnedViews: []) {
+                            Picker("Application", selection: $application) {
+                                ForEach(ShortcutApplication.allCases) { app in
+                                    Text(app.rawValue).tag(app)
+                                }
                             }
+                            .pickerStyle(.segmented)
+                            .padding(.horizontal, 20)
+                            .padding(.top, 12)
+                            HeroView(application: application)
+                            CategoryStrip(selection: $selectedCategory, categories: application.categories)
+                            resultHeader
+                            shortcutList
+                            VStack(alignment: .center, spacing: 8) {
+                                Text("Independent shortcut reference for Adobe Lightroom Classic and Adobe Photoshop.")
+                                Text("Not affiliated with, sponsored by or endorsed by Adobe.")
+                                Text("Adobe, Lightroom and Photoshop are either registered trademarks or trademarks of Adobe in the United States and/or other countries.")
+                            }
+                            .multilineTextAlignment(.center)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 24)
                         }
-                        .pickerStyle(.segmented)
-                        .padding(.horizontal, 20)
-                        .padding(.top, 12)
-                        HeroView(application: application)
-                        CategoryStrip(selection: $selectedCategory, categories: application.categories)
-                        resultHeader
-                        shortcutList
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Independent shortcut reference for Adobe Lightroom Classic and Adobe Photoshop.")
-                            Text("Not affiliated with, sponsored by or endorsed by Adobe.")
-                            Text("Adobe, Lightroom and Photoshop are either registered trademarks or trademarks of Adobe in the United States and/or other countries.")
-                        }
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .padding(.horizontal, 24)
+                        .frame(maxWidth: horizontalSizeClass == .regular ? 1240 : .infinity)
+                        .frame(maxWidth: .infinity)
+                        .padding(.bottom, 32)
                     }
-                    .frame(maxWidth: horizontalSizeClass == .regular ? 1240 : .infinity)
-                    .frame(maxWidth: .infinity)
-                    .padding(.bottom, 32)
+                    .scrollDismissesKeyboard(.interactively)
                 }
-                .scrollDismissesKeyboard(.interactively)
             }
             .navigationTitle("Photo Shortcut Coach")
             .navigationBarTitleDisplayMode(.inline)
@@ -70,17 +73,15 @@ struct ContentView: View {
     }
 
     private var resultHeader: some View {
-        (dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline))) {
-            VStack(alignment: .leading, spacing: 4) {
+        VStack(spacing: 12) {
+            VStack(alignment: .center, spacing: 4) {
                 Text(selectedCategory == .all ? "All shortcuts" : selectedCategory.rawValue)
                     .font(.title3.bold())
                 Text("\(filteredShortcuts.count) SHORTCUTS · \(platform.rawValue.uppercased())")
                     .font(.caption2.monospaced().weight(.semibold))
                     .foregroundStyle(.secondary)
             }
-            Spacer()
+            .multilineTextAlignment(.center)
             Button {
                 isPractising = true
             } label: {
@@ -142,12 +143,27 @@ struct ContentView: View {
     }
 }
 
+// Give both sides the larger inset so a system rail does not shift the content's midpoint.
+struct BalancedHorizontalSafeArea<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        GeometryReader { geometry in
+            let insets = geometry.safeAreaInsets
+            let sideInset = max(insets.leading, insets.trailing)
+            content()
+                .padding(.leading, sideInset - insets.leading)
+                .padding(.trailing, sideInset - insets.trailing)
+        }
+    }
+}
+
 private struct HeroView: View {
     let application: ShortcutApplication
     @ScaledMetric(relativeTo: .largeTitle) private var titleSize = 42
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .center, spacing: 16) {
             Text("\(application.rawValue.uppercased()) · SHORTCUT LIBRARY")
                 .font(.caption2.monospaced().bold())
                 .tracking(1.3)
@@ -165,13 +181,18 @@ private struct HeroView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), alignment: .leading)], alignment: .leading, spacing: 10) {
+            LazyVGrid(
+                columns: [GridItem(.adaptive(minimum: 160), alignment: .center)],
+                alignment: .center,
+                spacing: 10
+            ) {
                 StatPill(value: "\(application.shortcuts.count)", label: "SHORTCUTS")
                 StatPill(value: "\(application.categories.count - 1)", label: "CATEGORIES")
             }
-            .frame(maxWidth: 420, alignment: .leading)
+            .frame(maxWidth: 420, alignment: .center)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity, alignment: .center)
         .padding(24)
         .background {
             LinearGradient(colors: [Color.cyan.opacity(0.12), .clear], startPoint: .topTrailing, endPoint: .bottomLeading)
@@ -219,6 +240,7 @@ private struct CategoryStrip: View {
             }
             .padding(.horizontal, 20)
         }
+        .defaultScrollAnchor(.center, for: .alignment)
     }
 }
 

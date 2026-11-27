@@ -41,7 +41,6 @@ private struct LaunchHandoffView: View {
     var body: some View {
         ZStack {
             Color(red: 0.031, green: 0.067, blue: 0.114)
-                .ignoresSafeArea()
 
             Image("LaunchScreenIcon")
                 .resizable()
@@ -52,5 +51,7 @@ private struct LaunchHandoffView: View {
                 )
                 .accessibilityHidden(true)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .ignoresSafeArea()
     }
 }

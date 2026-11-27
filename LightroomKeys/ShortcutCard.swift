@@ -5,10 +5,10 @@ struct ShortcutCard: View {
     let platform: ShortcutPlatform
 
     var body: some View {
-        HStack(spacing: 16) {
-            VStack(alignment: .leading, spacing: 10) {
+        VStack(spacing: 12) {
+            VStack(alignment: .center, spacing: 10) {
                 KeyRow(keys: shortcut.displayKeys(for: platform))
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .center, spacing: 4) {
                     Text(shortcut.action)
                         .font(.headline)
                         .foregroundStyle(.primary)
@@ -27,13 +27,14 @@ struct ShortcutCard: View {
                     }
                 }
             }
-            Spacer(minLength: 4)
             Image(systemName: shortcut.category.symbol)
                 .font(.title3)
                 .foregroundStyle(shortcut.category.tint.opacity(0.8))
                 .frame(width: 36, height: 36)
                 .background(shortcut.category.tint.opacity(0.1), in: .rect(cornerRadius: 9))
         }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
         .padding(18)
         .background(Color.cardBackground, in: .rect(cornerRadius: 14))
         .overlay(alignment: .leading) {
@@ -56,7 +57,8 @@ struct KeyRow: View {
                 .foregroundStyle(.white)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(10)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity, alignment: .center)
                 .background(.white.opacity(0.08), in: .rect(cornerRadius: 7))
         } else {
             ScrollView(.horizontal, showsIndicators: false) {
@@ -76,6 +78,7 @@ struct KeyRow: View {
                     }
                 }
             }
+            .defaultScrollAnchor(.center, for: .alignment)
         }
     }
 }
